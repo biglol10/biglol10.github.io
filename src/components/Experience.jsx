@@ -216,29 +216,6 @@ const Experience = () => {
     threshold: 0.1,
   });
 
-  const careerTimeline = [
-    {
-      period: "2025.05 ~ 2025.09",
-      role: "Frontend SA",
-      task: "LG전자 AI 챗봇 - 아키텍처 설계, 성능 최적화",
-    },
-    {
-      period: "2023.05 ~ 2023.12",
-      role: "Fullstack Developer",
-      task: "신세계백화점 - 백오피스 + 앱 화면 개발",
-    },
-    {
-      period: "2022.02 ~ 2022.10",
-      role: "선도개발 (공통 담당)",
-      task: "신한은행 - Atomic Design 컴포넌트",
-    },
-    {
-      period: "2019.08 ~ 2021.08",
-      role: "Fullstack Developer",
-      task: "LG화학 MES - 생산관리 시스템 운영",
-    },
-  ];
-
   return (
     <section id="experience" className="py-24 px-6 bg-white">
       <div className="max-w-5xl mx-auto">
@@ -260,6 +237,11 @@ const Experience = () => {
                 </h3>
                 <p className="text-gray-700 font-medium">{exp.position}</p>
                 <p className="text-gray-600 text-sm">{exp.period}</p>
+                {exp.summary && (
+                  <p className="text-gray-700 text-sm mt-3 leading-relaxed">
+                    {exp.summary}
+                  </p>
+                )}
               </div>
 
               {/* 경력 타임라인 */}
@@ -283,7 +265,7 @@ const Experience = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {careerTimeline.map((item, idx) => (
+                      {exp.timeline.map((item, idx) => (
                         <tr
                           key={idx}
                           className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}
@@ -309,18 +291,11 @@ const Experience = () => {
                     <strong className="text-gray-900">역할 변화:</strong>
                   </p>
                   <div className="space-y-1 text-sm">
-                    <p className="text-gray-700">
-                      • <strong>초기 (2019-2021):</strong> 풀스택 개발자 - 현업
-                      소통, 기능 개발, 운영
-                    </p>
-                    <p className="text-gray-700">
-                      • <strong>중기 (2022-2023):</strong> 프론트엔드 개발자 -
-                      공통 컴포넌트, 협업 도구
-                    </p>
-                    <p className="text-gray-700">
-                      • <strong>현재 (2025):</strong> Frontend SA - 아키텍처
-                      설계, 팀 리드
-                    </p>
+                    {exp.roleChanges.map((change) => (
+                      <p key={change.stage} className="text-gray-700">
+                        • <strong>{change.stage}:</strong> {change.text}
+                      </p>
+                    ))}
                   </div>
                 </div>
               </div>

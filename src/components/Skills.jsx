@@ -68,7 +68,7 @@ const Skills = () => {
             Skills
           </h2>
           <p className="text-gray-600 text-center mb-16 max-w-2xl mx-auto">
-            8년간의 개발 경험을 통해 습득한 기술 스택
+            2018년부터 실무와 사이드 프로젝트에서 사용한 기술 스택
           </p>
 
           {/* 카테고리별 스킬 */}
@@ -103,49 +103,6 @@ const Skills = () => {
             )
           )}
 
-          {/* 자격증 */}
-          {/* <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-20"
-          >
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-gray-900 text-center flex items-center justify-center gap-3">
-                <span className="text-3xl">🏆</span>
-                Certifications
-              </h3>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {portfolioData.certifications.map((cert, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                  className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-200 hover:border-blue-300"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="text-4xl flex-shrink-0">
-                      📜
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-gray-900 mb-2 text-lg">
-                        {cert.name}
-                      </h4>
-                      <p className="text-sm text-gray-600 mb-1">
-                        {cert.issuer}
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        {cert.date}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div> */}
         </motion.div>
       </div>
     </section>

@@ -5,20 +5,20 @@ export const portfolioData = {
     email: "nba2005kings@gmail.com",
     github: "https://github.com/biglol10",
     blog: "https://biglol.tistory.com/",
-    intro: `2018년부터 LG CNS에서 신한은행, 신세계, LG전자 등 대형 프로젝트를 수행하며 
-설계부터 배포까지 책임져왔습니다. Javascript 동작 원리부터 best practice까지 
-기본에 충실하며, 업무 외 시간에도 출퇴근 시간을 활용해 기술을 체계적으로 학습하고 
-사이드 프로젝트로 풀스택 역량을 키우는 등 매일 성장하는 개발자입니다.`,
+    intro: `화면 뒤의 흐름까지 책임지는 프론트엔드 개발자입니다.
+React와 TypeScript를 중심으로 2018년부터 LG CNS에서 금융·커머스·제조·AI 품질 평가 프로젝트를 개발해 왔고,
+화면에서 멈추지 않고 API, 집계 배치, 빌드·배포 설정까지 직접 확인하며 문제의 원인을 찾아 해결합니다.`,
   },
 
-  about: `
-  [협업을 중요시하는 개발자]
+  about: `[화면 뒤의 흐름까지 책임지는 프론트엔드 개발자]
 
-풀스택 개발자로 시작해 현업과 직접 소통하며 사용자 업무를 개선하는 경험을 쌓았습니다. 배포 자동화와 에러 모니터링 시스템을 구축하면서 네트워크, 서버 개발자와의 협업의 중요성을 깨달았고, 협조적인 태도와 커뮤니케이션으로 업무에 임하는 사람으로 성장했습니다.
+React와 TypeScript를 중심으로 2018년부터 LG CNS에서 금융·커머스·제조·AI 품질 평가 프로젝트를 개발해 왔습니다. 화면에서 멈추지 않고 API, 집계 배치, 빌드·배포 설정까지 직접 확인하며 문제의 원인을 찾아 해결합니다.
 
-신한은행에서 공통 컴포넌트를 설계하며 협업 체계를 구축했고, 신세계에서는 현업 피드백을 반영한 UX 개선을 주도했습니다. LG전자 프로젝트에서는 Frontend SA로 모노레포 아키텍처를 설계하고 성능을 개선하며(Lighthouse 70점→90점, 번들 98% 감소), 아키텍트로서의 역량을 쌓았습니다.
+LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재정립하고 완성도를 끌어올렸습니다. 라이브러리 빌드 중 폰트가 CSS에 인라인돼 약 2.7MB까지 커진 CSS 산출물을 원인부터 찾아 약 50KB로 줄였고, BFF 응답 정규화와 웹 접근성을 맡았습니다. AIDQ에서는 LLM 기반 보안 평가 파이프라인과 토큰 사용량·비용 조회 기능을 화면부터 API·집계 배치까지 개발했습니다.
 
-협업을 통한 생산성 개선과 고객 경험 최적화, 이 두 가지가 제 커리어의 핵심입니다. 어려운 기술적 과제 앞에서도 끝까지 책임지고 해결하며, 논리적 설득과 협업으로 팀과 함께 성장하는 개발자입니다.`,
+신한은행에서는 공통 컴포넌트와 Storybook으로 화면 개발자들이 같은 UI를 쉽게 쓰도록 지원했고, 신세계백화점에서는 백오피스 화면과 앱 API를 함께 개발했습니다.
+
+생산성 개선과 고객 경험 최적화, 이 두 가지가 제 커리어의 핵심입니다. 어려운 기술적 과제 앞에서도 끝까지 책임지고 해결하며, 논리적 설득과 협업으로 팀과 함께 성장하는 개발자입니다.`,
 
   skills: [
     // Frontend
@@ -27,10 +27,11 @@ export const portfolioData = {
     { name: "React", icon: "ReactIcon", category: "Frontend" },
     { name: "Next.js", icon: "NextJsIcon", category: "Frontend" },
     { name: "Tailwind CSS", icon: "TailwindIcon", category: "Frontend" },
+    { name: "MUI", icon: "MUIIcon", category: "Frontend" },
 
     // State Management & Data Fetching
     {
-      name: "React Query",
+      name: "TanStack Query",
       icon: "ReactQueryIcon",
       category: "State Management",
     },
@@ -38,12 +39,14 @@ export const portfolioData = {
 
     // Build Tools & Dev Tools
     { name: "Vite", icon: "ViteIcon", category: "Build Tools" },
+    { name: "Turborepo", icon: "TurborepoIcon", category: "Build Tools" },
     { name: "Git", icon: "GitIcon", category: "Build Tools" },
 
     // Backend & Database
     { name: "Node.js", icon: "NodeJsIcon", category: "Backend" },
     { name: "Express", icon: "ExpressIcon", category: "Backend" },
     { name: "Spring Boot", icon: "SpringBootIcon", category: "Backend" },
+    { name: "PostgreSQL", icon: "PostgreSQLIcon", category: "Backend" },
     { name: "MySQL", icon: "MySQLIcon", category: "Backend" },
     { name: "MongoDB", icon: "MongoDBIcon", category: "Backend" },
 
@@ -59,77 +62,184 @@ export const portfolioData = {
       company: "LG CNS",
       position: "선임 | 빌드센터",
       period: "2018. 08. ~ 재직 중",
+      summary:
+        "금융·커머스·제조·AI 품질 평가 프로젝트에서 프론트엔드와 공통 UI를 개발하고, 필요한 API·배치·빌드·배포 구성까지 함께 담당",
+      timeline: [
+        {
+          period: "2026.02 ~ 2026.10",
+          role: "Frontend·Backend",
+          task: "AIDQ - LLM 보안 평가, 토큰 사용량·비용 조회 화면·API·집계 배치",
+        },
+        {
+          period: "2025.05 ~ 2025.09",
+          role: "Frontend SA",
+          task: "LG전자 AI 챗봇 - 빌드·BFF·구조 재편, 웹 접근성",
+        },
+        {
+          period: "2024.03 ~ 2024.04",
+          role: "CLI 도구 개발",
+          task: "Frontier CLI - React 스캐폴딩 도구 개발",
+        },
+        {
+          period: "2023.05 ~ 2023.12",
+          role: "Fullstack Developer",
+          task: "신세계백화점 - 백오피스 화면 + 앱 서비스 API",
+        },
+        {
+          period: "2022.02 ~ 2022.10",
+          role: "선도개발 (공통 담당)",
+          task: "신한은행 - 공통 컴포넌트·Storybook",
+        },
+        {
+          period: "2019.08 ~ 2021.08",
+          role: "Fullstack Developer",
+          task: "LG화학 MES - 생산관리 시스템 운영",
+        },
+      ],
+      roleChanges: [
+        {
+          stage: "초기 (2019-2021)",
+          text: "풀스택 개발자 - 현업 소통, 기능 개발, 운영",
+        },
+        {
+          stage: "중기 (2022-2023)",
+          text: "프론트엔드·풀스택 - 공통 컴포넌트, 백오피스 화면과 앱 API",
+        },
+        {
+          stage: "2024",
+          text: "CLI 도구 개발 - 개발자 생산성 향상 도구",
+        },
+        {
+          stage: "2025",
+          text: "Frontend SA - 구조 재편, 빌드·BFF·웹 접근성",
+        },
+        {
+          stage: "현재 (2026)",
+          text: "화면부터 API·집계 배치까지 - LLM 기반 품질 평가 도구",
+        },
+      ],
       projects: [
+        {
+          title: "AIDQ - AI 기반 개발 품질 평가 도구",
+          period: "2026. 02. ~ 2026. 10.",
+          role: "Frontend·Backend Developer",
+          description:
+            "개발 산출물과 코드 품질을 LLM으로 평가하는 도구에서 보안 평가와 LLM 사용량·비용 조회 기능을 화면부터 API·배치까지 개발",
+          tags: [
+            "React",
+            "TypeScript",
+            "TanStack Query",
+            "Spring Boot",
+            "PostgreSQL",
+          ],
+          details: {
+            overview:
+              "개발 산출물과 코드 품질을 LLM으로 평가하는 AI 기반 개발 품질 평가 도구",
+            techStack: [
+              "React",
+              "TypeScript",
+              "TanStack Query",
+              "TanStack Virtual",
+              "MUI",
+              "Spring Boot",
+              "MyBatis",
+              "PostgreSQL",
+            ],
+            achievements: [
+              {
+                category: "LLM 보안 평가",
+                items: [
+                  "LLM이 웹 취약성·API 보안 체크리스트를 항목별로 점검한 뒤 응답을 구조화·번역하는 3단계 평가 흐름을 기존 평가 파이프라인에 추가",
+                  "보안 평가 요청, 회차별 진행·완료·실패 상태와 결과, 두 회차를 나란히 비교하는 이력 화면 개발",
+                  "점검 결과를 항목별로 저장하는 테이블과 결과·이력·회차별 상세 조회, 엑셀 다운로드 API 개발 및 스프린트 전체 이슈 일괄 평가 지원",
+                  "저장소 전체 코드 대상 보안 평가를 AI Agent 점검 API와 연동해 항목별 판정과 점수로 저장",
+                  "선택한 업무와 회차를 URL에 담아 새로고침·링크 공유 시에도 같은 화면 유지, 진행 중인 회차가 있으면 재요청을 막고 중복 실행·빈 결과·실패를 구분해 안내",
+                ],
+              },
+              {
+                category: "LLM 사용량·비용 조회",
+                items: [
+                  "LLM 토큰 사용량과 추정 비용을 프로젝트·기간·모델·평가 유형별로 조회하는 화면과 API 개발 (일자별 모델 차트, 관리자용 전체 프로젝트 순위, 엑셀 다운로드)",
+                  "데코레이터 패턴으로 LLM Provider를 감싸 기존 평가 호출 코드 변경 없이 동기·스트리밍 호출의 사용량을 비동기 기록 (같은 호출 ID 재시도로 중복 방지, 기록 실패와 평가 호출 분리)",
+                  "매일 새벽 일별 정산 배치 구현 - 실패·누락 날짜는 최근 7일 범위에서 자동 재정산, 한 프로젝트의 실패가 다른 프로젝트 정산에 영향 없도록 격리",
+                  "단가 이력과 정산 시 적용 단가를 함께 저장해 단가 변경·재정산 후에도 이미 정산된 금액 유지",
+                  "아직 집계되지 않은 날짜는 0으로 채우지 않아 '사용 없음'과 구분",
+                ],
+              },
+              {
+                category: "성능·안정성",
+                items: [
+                  "초기 로딩 개선안(라우트 lazy loading, 의존성 분리, 프리페치, 사전 압축)을 별도 브랜치에서 시험해 번들 크기를 측정하고, 변경 범위·일정을 고려해 Nginx Gzip 압축부터 반영 - 첫 화면 JavaScript 전송량 약 8,300KB → 약 2,300KB (약 70% 감소)",
+                  "라우트 분할 등을 함께 적용하면 약 460KB까지 줄어드는 것을 확인해 후속 개선안으로 공유",
+                  "TanStack Virtual로 이슈·결함·테스트케이스 목록에 스프린트 카드 단위 가상화 적용 (펼칠 때 높이 재측정, 선택한 스프린트로 스크롤)",
+                  "같은 저장소의 worktree를 쓰는 평가가 동시에 실행되지 않도록 대기열 처리",
+                ],
+              },
+            ],
+          },
+        },
         {
           title: "LG전자 AI Commerce 챗봇",
           period: "2025. 05. ~ 2025. 09.",
           role: "Frontend Software Architect",
           description:
-            "LG전자 온라인 쇼핑몰에서 고객 문의를 처리할 수 있는 AI 챗봇 서비스 (www.lge.co.kr 내 AI챗봇)",
-          tags: ["React", "TypeScript", "Zustand", "React Query", "Vite"],
+            "LG전자 온라인 쇼핑몰에서 고객 문의와 쇼핑을 돕는 AI 챗봇의 프론트엔드(페이지에 삽입되는 UMD 번들)와 Next.js BFF 개발 (www.lge.co.kr 내 AI챗봇)",
+          tags: [
+            "React",
+            "TypeScript",
+            "Zustand",
+            "TanStack Query",
+            "Next.js(BFF)",
+            "Turborepo",
+          ],
           details: {
             overview:
               "LG전자 온라인 쇼핑몰에서 고객 문의처리와 쇼핑도움을 받을 수 있는 AI챗봇 서비스",
             techStack: [
-              "JavaScript",
               "React",
               "TypeScript",
               "Zustand",
-              "React-hook-form",
+              "TanStack Query",
+              "React Hook Form",
               "Zod",
-              "React-Query",
+              "Next.js(BFF)",
               "Vite",
+              "Turborepo",
             ],
             achievements: [
               {
-                category: "프론트엔드 아키텍처 설계 및 최적화",
+                category: "성능·빌드",
                 items: [
-                  "모노레포 구조 설계로 코드 재사용성 및 유지보수성 향상",
-                  "Context API → Zustand + React Query 전환으로 불필요한 리렌더링 제거 및 useEffect 사용량 감소",
-                  "절대경로 설정 및 Storybook 경로 구성으로 개발 효율성 향상",
+                  "Vite 라이브러리(UMD) 빌드에서 폰트(약 2MB woff2)가 CSS에 base64로 인라인돼 CSS 산출물이 약 2.7MB까지 커진 원인을 찾아, 폰트를 CDN 참조로 바꿔 첫 화면 전에 받아야 하는 CSS를 약 50KB로 감소",
+                  "FE 번들을 BFF(Next.js)의 정적 경로에서 내려주도록 빌드·배포 흐름을 바꾸고, 환경별(dev·stg·alpha·prod) 빌드 스크립트 분리",
+                  "Vite 라이브러리 빌드를 UMD 단일 번들로 재구성하고, Terser와 비교한 뒤 esbuild로 minify하도록 정리",
                 ],
               },
               {
-                category: "성능 최적화",
+                category: "구조·데이터 흐름",
                 items: [
-                  "FE빌드 결과물을 Next.js public 폴더 배포로 전환하여 CDN캐싱 활용 (네트워크 시간 70% 감소)",
-                  "폰트를 CDN으로 이전하여 번들 사이즈 2700KB → 50KB로 감소시켜 render blocking 해소 및 Lighthouse 성능 점수 70점 → 90점으로 향상",
-                  "인프라팀과 협업하여 정적 자원들 CDN으로 이전하여 라이브러리 모드 빌드 번들 사이즈 감소",
-                  "Library빌드, 프록시, 절대경로 등 관련 Vite 설정들 재구성 및 Terser vs ESBuild 성능 비교 후 ESBuild 도입으로 빌드 속도 개선",
+                  "기존 Turborepo 모노레포를 apps(FE·BFF)와 packages(api·lib·ui·설정) 구조로 재편하고 API 레이어를 별도 패키지로 분리",
+                  "Next.js BFF의 공통 ResponseNormalizer를 개발해 60여 개 라우트에 적용, HTTP 200 응답 안에 담긴 실패 상태도 프론트엔드에서 같은 오류 흐름으로 처리",
+                  "채팅·에러·토스트 등 전역 Context 상태를 Zustand 스토어로 옮기고, TanStack Query를 처음 도입해 세션·회원정보 등 서버 데이터 조회에 적용 (초기 대화 생성 중복 호출·전송 버튼 연타 방지)",
+                  "LG전자 페이지에 챗봇 번들을 붙여 실행하는 진입 구조와 실패 시 안내 화면, 요청 취소를 지원하는 공통 HTTP 클라이언트 개발",
+                  "@microsoft/fetch-event-source 도입으로 AI 답변 스트리밍 연결 안정성 향상",
                 ],
               },
               {
-                category: "API 통신 및 데이터 처리 개선",
+                category: "사용성·웹 접근성",
                 items: [
-                  "BFF(Backend for Frontend) 패턴으로 서비스별 상이한 API Response 정제 및 공통화",
-                  "@microsoft/fetch-event-source라이브러리 도입으로 AI답변 스트리밍 연결 안정성 향상",
-                  "ResponseNormalizer 유틸리티 개발로 200 상태코드 내 실제 에러 케이스 정규화",
+                  "모달·포털·다이얼로그가 열리고 닫힐 때 초점을 이동·복원하는 공통 훅과 FocusPortal을 만들어 10여 개 화면에 적용",
+                  "챗봇 팝업이 닫힐 때 대화와 로그인 상태를 부모 창에 넘겨 두고, 다시 열면 로그인 상태가 같을 때만 이전 대화 복원",
+                  "iOS WebView에서 창을 닫을 때 beforeunload가 동작하지 않는 문제를 pagehide·visibilitychange 이벤트로 나눠 대응",
+                  "쿠키로 로그인 여부를 바로 판별해 팝업을 열자마자 챗봇의 첫 메시지가 나오도록 개선",
                 ],
               },
               {
-                category: "크로스 플랫폼 대응 및 보안",
+                category: "개발 환경·협업",
                 items: [
-                  "Android/iOS 앱 종료 시점 대응 로직 및 만족도 조사 진입 로직 구현",
-                  "부모-팝업 간 세션 공유 및 대화 맥락 유지 시스템 구축",
-                  "CORS정책/네트워크 분석 및 인프라팀 협업으로 폰트 로딩 이슈 해결",
-                  "Kong Gateway 쿠키 용량 제한(8KB) 이슈 발견 및 증설 요청",
-                ],
-              },
-              {
-                category: "개발 표준화 및 협업 체계 구축",
-                items: [
-                  "Husky + Commitlint 도입으로 일관된 커밋 메시지 및 코드 품질 관리",
-                  "ESLint 공통 설정(packages/eslint-config) 패키지화로 프로젝트 간 재사용성 확보",
-                  "개발 가이드 문서 작성 및 팀원 코드 리뷰 진행으로 지식 공유",
-                  "Gitlab ci 및 package.json 스크립트를 수정하여 환경별로 맞는 변수들을 참조하여 빌드되도록 개선",
-                ],
-              },
-              {
-                category: "사용자 경험 및 개발 생산성 개선",
-                items: [
-                  "팝업 로드 시 즉시 발화 기능 구현 (쿠키 기반 로그인 상태 판별)",
-                  "진입(로딩) 페이지에서 사전 작업 및 데이터 prefetching 구현으로 메인 화면 즉시 사용 가능 및 레이아웃 안정성 향상",
-                  "React-hook-form 도입으로 form 및 validation관련 코드 간소화",
+                  "Husky·Commitlint를 도입하고 공통 ESLint 설정(packages/eslint-config)을 전 워크스페이스에 적용해 커밋·코드 규칙 통일",
+                  "인프라팀과 응답 헤더·캐싱·정적 자원 호스팅·배포 방식을, 기획팀과 초기 로딩 시간·설문 진입·외부 페이지 열기 방식을 협의",
+                  "CORS, Kong Gateway 쿠키 크기 제한(8KB)처럼 프론트엔드만으로 풀 수 없는 문제를 근거와 함께 정리해 인프라팀과 해결",
                   "Fosslight_dependency 및 license-checker를 활용한 오픈소스 라이선스 점검 및 문서화",
                 ],
               },
@@ -207,44 +317,46 @@ export const portfolioData = {
         {
           title: "신세계백화점 디지털스토어 구축",
           period: "2023. 05. ~ 2023. 12.",
-          role: "개발자",
-          description: "신세계백화점 앱 리뉴얼 및 백오피스 관리 시스템 구축",
-          tags: ["React", "React Admin", "Zustand", "Spring Boot"],
+          role: "Fullstack Developer",
+          description:
+            "신세계백화점 앱 리뉴얼과 백오피스 구축에서 브랜드·콘텐츠 운영 화면과 앱 서비스 API 개발",
+          tags: ["React", "TypeScript", "React Admin", "Zustand", "Spring Boot"],
           details: {
             overview: "신세계백화점 앱 리뉴얼 및 백오피스 관리 시스템 구축",
             techStack: [
-              "JavaScript",
               "React",
+              "TypeScript",
               "React Admin",
-              "Spring Boot",
+              "Emotion",
               "Zustand",
-              "Styled Component",
+              "Spring Boot",
+              "MyBatis",
               "MySQL",
             ],
             achievements: [
               {
                 category: "백오피스 업무 화면 개발",
                 items: [
-                  "브랜드 관리 및 앱 메인 컨텐츠 관리 화면 개발",
-                  "이미지 좌표 기반 상품 매핑 컴포넌트 개발로 직관적인 상품 연결 기능 제공",
+                  "React Admin 기반 백오피스에서 브랜드 관리와 앱 메인 콘텐츠 운영 화면 개발",
+                  "이미지 위 좌표에 상품을 연결하는 공통 편집 컴포넌트 구현 (브랜드 변경 시 기존 매핑 초기화, 중복 좌표 문제 보완)",
+                  "브랜드 관리 화면의 읽기 권한과 생성·수정·삭제 권한을 화면과 API에 나눠 적용해 역할별 작업 범위 구분",
                   "이미지/동영상 첨부 및 대체텍스트 입력 개발",
-                  "사용자 권한 기반 화면 접근 및 기능 제한 구현",
+                ],
+              },
+              {
+                category: "앱 서비스 API 개발",
+                items: [
+                  "브랜드 Pick과 고객별 추천 브랜드, 브랜드 팔로우 목록 조회 API 개발",
+                  "라이브 방송 알림 예약·취소와 카카오 알림톡 발송 로직 구현",
+                  "인기 브랜드 순위와 브랜드·배너 활동 통계 조회 API 개발",
                 ],
               },
               {
                 category: "앱 화면 개발 및 사용자 경험 개선",
                 items: [
-                  "전시상품 상세페이지 및 브랜드 찾기 페이지 개발",
-                  "뒤로가기 시 스크롤 위치 복원 기능으로 사용자 탐색 경험 개선",
-                  "브랜드 팔로우/언팔로우 상태 실시간 동기화 구현",
-                  "신세계 브랜드 pick 및 사용자별 추천 브랜드 정보 표시",
-                ],
-              },
-              {
-                category: "상태 관리 및 알림 기능 개선",
-                items: [
-                  "React-query + Context Provider 조합으로 리렌더링 문제 해결",
-                  "카카오 알림톡 연동으로 라이브 방송 알림 기능 개발",
+                  "전시상품 상세·브랜드 찾기 화면 개발 참여, 팔로우 변경이 상태와 카운트에 즉시 반영되도록 처리",
+                  "뒤로가기 후 탐색(스크롤) 위치 복원",
+                  "React Query + Context Provider 조합으로 리렌더링 문제 해결",
                 ],
               },
             ],
@@ -253,12 +365,20 @@ export const portfolioData = {
         {
           title: "신한은행 NewApp(Sol) 디지털 체질개선",
           period: "2022. 02. ~ 2022. 10.",
-          role: "선도개발",
-          description: "신한은행 디지털 체질개선 프로젝트 선도개발 인원 참여",
-          tags: ["React", "JavaScript", "SCSS", "Storybook"],
+          role: "선도개발 (공통 컴포넌트)",
+          description:
+            "선도개발 인원으로 참여해 여러 화면에서 재사용할 공통 컴포넌트와 사용 예제를 만들고, 화면 개발자들이 같은 UI를 일관되게 구현하도록 지원",
+          tags: ["React", "JavaScript", "Redux", "Storybook"],
           details: {
             overview: "신한은행 디지털 체질개선 NewApp(Sol) 프로젝트 선도개발",
-            techStack: ["JavaScript", "React", "SCSS"],
+            techStack: [
+              "JavaScript",
+              "React",
+              "Redux",
+              "Storybook",
+              "Webpack",
+              "SCSS",
+            ],
             achievements: [
               {
                 category: "공통 컴포넌트 개발",
@@ -279,8 +399,7 @@ export const portfolioData = {
               {
                 category: "성능 최적화",
                 items: [
-                  "Route별 Dynamic Loading 적용으로 초기 화면 진입 속도 50% 향상",
-                  "Webpack-bundle-analyzer로 chunk file 분석 및 분리 / Lazy loading 적용",
+                  "webpack-bundle-analyzer로 청크 구성을 분석해 라우트 단위 동적 로딩과 청크 분리 적용",
                   "Modal, Drawer를 app.jsx에 전역 선언 후 redux + custom hooks로 호출하여 코드 간결화",
                   "AOS, IOS 각각 Input 클릭 이벤트에 따른 커스텀 보안키패드 show/hide 동작 로직 구현",
                 ],
@@ -435,7 +554,7 @@ export const portfolioData = {
     {
       title: "DTech - 팀 협업 도구",
       description:
-        "Slack 클론 기반의 팀 스킬셋 대시보드와 실시간 채팅을 제공하는 협업 플랫폼",
+        "Slack 클론 기반의 팀 스킬셋 대시보드와 실시간 채팅을 제공하는 협업 플랫폼 (현재 Next.js + Spring Boot 구조로 다시 만드는 중)",
       tags: [
         "Next.js",
         "TypeScript",
@@ -518,16 +637,29 @@ export const portfolioData = {
     },
   ],
 
+  education: [
+    {
+      school: "고려대학교",
+      major: "통계학과",
+      period: "2010. 03. ~ 2018. 08.",
+    },
+  ],
+
   certifications: [
     {
       name: "SQL 개발자",
       issuer: "한국데이터베이스진흥원",
       date: "2023. 04.",
     },
-    // {
-    //   name: "TensorFlow Developer Certificate",
-    //   issuer: "TensorFlow",
-    //   date: "2022. 04.",
-    // },
+    {
+      name: "TensorFlow Developer Certificate",
+      issuer: "TensorFlow",
+      date: "2022. 04.",
+    },
+  ],
+
+  languages: [
+    { name: "영어", level: "원어민 수준" },
+    { name: "러시아어", level: "일상 회화 가능" },
   ],
 };

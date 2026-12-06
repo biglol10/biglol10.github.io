@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only tool settings and caches
+.claude/settings.local.json
+.vite/
