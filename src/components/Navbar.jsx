@@ -1,5 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { portfolioData } from "../data/portfolioData";
+
+const navItems = [
+  "About",
+  "Experience",
+  ...(portfolioData.projects.length > 0 ? ["Projects"] : []),
+  "Skills",
+  "Education",
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,8 +25,6 @@ const Navbar = () => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
   };
-
-  const navItems = ["About", "Experience", "Projects", "Skills", "Education"];
 
   return (
     <motion.nav

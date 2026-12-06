@@ -7,6 +7,9 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Education from "./components/Education";
+import { portfolioData } from "./data/portfolioData";
+
+const hasProjects = portfolioData.projects.length > 0;
 
 function App() {
   return (
@@ -15,7 +18,7 @@ function App() {
       <Hero />
       <About />
       <Experience />
-      <Projects />
+      {hasProjects && <Projects />}
       <Skills />
       <Education />
       {/* <Contact /> */}

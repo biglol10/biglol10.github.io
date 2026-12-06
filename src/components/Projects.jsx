@@ -173,19 +173,11 @@ const Projects = () => {
             Side Projects
           </h2>
           
-          {portfolioData.projects.length === 0 ? (
-            <div className="text-center py-20">
-              <p className="text-gray-700 text-lg font-medium">
-                사이드 프로젝트를 추가할 예정입니다.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {portfolioData.projects.map((project, index) => (
-                <ProjectCard key={index} project={project} index={index} />
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {portfolioData.projects.map((project, index) => (
+              <ProjectCard key={index} project={project} index={index} />
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
