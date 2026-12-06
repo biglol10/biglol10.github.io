@@ -183,7 +183,7 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
           period: "2025. 05. ~ 2025. 09.",
           role: "Frontend Software Architect",
           description:
-            "LG전자 온라인 쇼핑몰에서 고객 문의와 쇼핑을 돕는 AI 챗봇의 프론트엔드(페이지에 삽입되는 UMD 번들)와 Next.js BFF 개발 (www.lge.co.kr 내 AI챗봇)",
+            "LG전자 온라인 쇼핑몰에서 고객 문의와 쇼핑을 돕는 AI 챗봇의 프론트엔드(AI Chat 새 창에서 불러오는 UMD 번들)와 Next.js BFF 개발 (www.lge.co.kr 내 AI챗봇)",
           tags: [
             "React",
             "TypeScript",
@@ -221,7 +221,7 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
                   "기존 Turborepo 모노레포를 apps(FE·BFF)와 packages(api·lib·ui·설정) 구조로 재편하고 API 레이어를 별도 패키지로 분리",
                   "Next.js BFF의 공통 ResponseNormalizer를 개발해 60여 개 라우트에 적용, HTTP 200 응답 안에 담긴 실패 상태도 프론트엔드에서 같은 오류 흐름으로 처리",
                   "채팅·에러·토스트 등 전역 Context 상태를 Zustand 스토어로 옮기고, TanStack Query를 처음 도입해 세션·회원정보 등 서버 데이터 조회에 적용 (초기 대화 생성 중복 호출·전송 버튼 연타 방지)",
-                  "LG전자 페이지에 챗봇 번들을 붙여 실행하는 진입 구조와 실패 시 안내 화면, 요청 취소를 지원하는 공통 HTTP 클라이언트 개발",
+                  "챗봇 창(Next.js 페이지)에서 UMD 번들을 불러와 실행하는 진입 구조와 실패 시 안내 화면, 요청 취소를 지원하는 공통 HTTP 클라이언트 개발",
                   "@microsoft/fetch-event-source 도입으로 AI 답변 스트리밍 연결 안정성 향상",
                 ],
               },
