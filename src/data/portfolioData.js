@@ -14,7 +14,7 @@ React와 TypeScript를 중심으로 2018년부터 LG CNS에서 금융·커머스
 
 React와 TypeScript를 중심으로 2018년부터 LG CNS에서 금융·커머스·제조·AI 품질 평가 프로젝트를 개발해 왔습니다. 화면에서 멈추지 않고 API, 집계 배치, 빌드·배포 설정까지 직접 확인하며 문제의 원인을 찾아 해결합니다.
 
-LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재정립하고 완성도를 끌어올렸습니다. 라이브러리 빌드 중 폰트가 CSS에 인라인돼 약 2.7MB까지 커진 CSS 산출물을 원인부터 찾아 약 50KB로 줄였고, BFF 응답 정규화와 웹 접근성을 맡았습니다. AIDQ에서는 LLM 기반 보안 평가 파이프라인과 토큰 사용량·비용 조회 기능을 화면부터 API·집계 배치까지 개발했습니다.
+LG전자 AI 챗봇에서는 진행 중이던 프로젝트에 프론트엔드 SA로 투입돼 전체적인 구조를 재정립하고 완성도를 끌어올렸습니다. 라이브러리 빌드 중 폰트가 CSS에 인라인돼 약 2.7MB까지 커진 CSS 산출물을 원인부터 찾아 약 50KB로 줄였고(Lighthouse 70→90), BFF 응답 정규화와 웹 접근성을 맡았습니다. AIDQ에서는 LLM 기반 보안 평가 파이프라인과 토큰 사용량·비용 조회 기능을 화면부터 API·집계 배치까지 개발했습니다.
 
 신한은행에서는 공통 컴포넌트와 Storybook으로 화면 개발자들이 같은 UI를 쉽게 쓰도록 지원했고, 신세계백화점에서는 백오피스 화면과 앱 API를 함께 개발했습니다.
 
@@ -183,7 +183,7 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
           period: "2025. 05. ~ 2025. 09.",
           role: "Frontend Software Architect",
           description:
-            "LG전자 온라인 쇼핑몰에서 고객 문의와 쇼핑을 돕는 AI 챗봇의 프론트엔드(AI Chat 새 창에서 불러오는 UMD 번들)와 Next.js BFF 개발 (www.lge.co.kr 내 AI챗봇)",
+            "LG전자 온라인 쇼핑몰에서 고객 문의와 쇼핑을 돕는 AI 챗봇의 프론트엔드(AI Chat 새 창에서 불러오는 UMD 번들)와 Next.js BFF 개발 (진행 중이던 프로젝트에 SA로 투입, www.lge.co.kr 내 AI챗봇)",
           tags: [
             "React",
             "TypeScript",
@@ -210,19 +210,22 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
               {
                 category: "성능·빌드",
                 items: [
-                  "Vite 라이브러리(UMD) 빌드에서 폰트(약 2MB woff2)가 CSS에 base64로 인라인돼 CSS 산출물이 약 2.7MB까지 커진 원인을 찾아, 폰트를 CDN 참조로 바꿔 첫 화면 전에 받아야 하는 CSS를 약 50KB로 감소",
-                  "FE 번들을 BFF(Next.js)의 정적 경로에서 내려주도록 빌드·배포 흐름을 바꾸고, 환경별(dev·stg·alpha·prod) 빌드 스크립트 분리",
-                  "Vite 라이브러리 빌드를 UMD 단일 번들로 재구성하고, Terser와 비교한 뒤 esbuild로 minify하도록 정리",
+                  "Vite 라이브러리(UMD) 빌드에서 이미지는 JS에, 폰트(약 2MB woff2)는 CSS에 base64로 인라인돼 index.umd.js 2.9MB·style.css 2.7MB까지 커진 원인을 찾아, S3 링크로 분리해 JS 약 2.3MB·CSS 약 50KB로 감소 (Lighthouse 점수 70→90)",
+                  "API가 dist 파일을 읽어 내려주던 FE 번들을 빌드 시 Next.js public 폴더로 복사해 정적 파일로 바로 내려주도록 바꿔 번들 로딩 시간 400~700ms → 150~300ms로 단축, 환경별(dev·stg·alpha·prod) 빌드 모드 분리",
+                  "minify를 Terser와 esbuild로 비교해 결과 크기 차이가 약 20KB에 그치는 것을 확인하고 빌드가 빠른 esbuild로 전환",
+                  "barrel export(index 재export)를 거치는 import 때문에 tree-shaking이 되지 않던 부분을 찾아 직접 경로 import로 통일",
                 ],
               },
               {
                 category: "구조·데이터 흐름",
                 items: [
-                  "기존 Turborepo 모노레포를 apps(FE·BFF)와 packages(api·lib·ui·설정) 구조로 재편하고 API 레이어를 별도 패키지로 분리",
+                  "apps/fe와 packages/ui가 서로 참조하던 순환 구조를 끊고(tsconfig references 제거, 공통 함수는 packages/lib로 이동) Turborepo 모노레포를 apps(FE·BFF)와 packages(api·lib·ui·설정) 구조로 재편, API 레이어를 별도 패키지로 분리",
                   "Next.js BFF의 공통 ResponseNormalizer를 개발해 60여 개 라우트에 적용, HTTP 200 응답 안에 담긴 실패 상태도 프론트엔드에서 같은 오류 흐름으로 처리",
-                  "채팅·에러·토스트 등 전역 Context 상태를 Zustand 스토어로 옮기고, TanStack Query를 처음 도입해 세션·회원정보 등 서버 데이터 조회에 적용 (초기 대화 생성 중복 호출·전송 버튼 연타 방지)",
+                  "팝업 페이지에서는 BrowserRouter를 쓰면 새로고침 시 404가 나는 구조라, Zustand로 뒤로·앞으로·replace를 지원하는 내부 라우팅 구현 (FE 도메인 분리안을 건의했으나 변경 최소화로 결정)",
+                  "20개 넘는 값을 담던 전역 Context(채팅·에러·토스트 등)를 영역별 Zustand 스토어로 나누고, TanStack Query를 처음 도입해 세션·회원정보 등 서버 데이터 조회에 적용 (초기 대화 생성 중복 호출·전송 버튼 연타 방지)",
                   "챗봇 창(Next.js 페이지)에서 UMD 번들을 불러와 실행하는 진입 구조와 실패 시 안내 화면, 요청 취소를 지원하는 공통 HTTP 클라이언트 개발",
                   "@microsoft/fetch-event-source 도입으로 AI 답변 스트리밍 연결 안정성 향상",
+                  "window 전역 함수로 주고받던 호출을 CustomEvent 기반 EventBus로 교체",
                 ],
               },
               {
@@ -230,7 +233,7 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
                 items: [
                   "모달·포털·다이얼로그가 열리고 닫힐 때 초점을 이동·복원하는 공통 훅과 FocusPortal을 만들어 10여 개 화면에 적용",
                   "챗봇 팝업이 닫힐 때 대화와 로그인 상태를 부모 창에 넘겨 두고, 다시 열면 로그인 상태가 같을 때만 이전 대화 복원",
-                  "iOS WebView에서 창을 닫을 때 beforeunload가 동작하지 않는 문제를 pagehide·visibilitychange 이벤트로 나눠 대응",
+                  "iOS에서 창을 닫을 때 beforeunload·pagehide가 호출되지 않아 대화가 저장되지 않던 문제를 visibilitychange 이벤트로 대응",
                   "쿠키로 로그인 여부를 바로 판별해 팝업을 열자마자 챗봇의 첫 메시지가 나오도록 개선",
                 ],
               },
@@ -240,6 +243,7 @@ LG전자 AI 챗봇에서는 프론트엔드 SA로서 전체적인 구조를 재�
                   "Husky·Commitlint를 도입하고 공통 ESLint 설정(packages/eslint-config)을 전 워크스페이스에 적용해 커밋·코드 규칙 통일",
                   "인프라팀과 응답 헤더·캐싱·정적 자원 호스팅·배포 방식을, 기획팀과 초기 로딩 시간·설문 진입·외부 페이지 열기 방식을 협의",
                   "CORS, Kong Gateway 쿠키 크기 제한(8KB)처럼 프론트엔드만으로 풀 수 없는 문제를 근거와 함께 정리해 인프라팀과 해결",
+                  "BFF의 불필요한 의존성과 코드에 하드코딩된 API 키(.env로 이동), 쓰지 않는 demo 앱·mock-data·api-generate 패키지를 정리하고 Storybook은 packages/ui로 이동",
                   "Fosslight_dependency 및 license-checker를 활용한 오픈소스 라이선스 점검 및 문서화",
                 ],
               },
